@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Urvishkumar Badreshiya: Area Manager, Operations, Amazon Now Dubai. One fifteen-minute order, and how I would lead the shift that runs it.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23232F3E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='white'%3EUB%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Urvishkumar Badreshiya: Area Manager, Operations, Amazon Now Dubai. One fifteen-minute order, how I would lead the shift that runs it, and a working AI promise planner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131921'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='white'%3EUB%3C/text%3E%3C/svg%3E">
 <title>Fifteen Minutes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,7 +195,7 @@ details[open] summary::after{content:"−"}
   <div class="wrap">
     <span class="name">Urvishkumar Badreshiya</span>
     <nav aria-label="Sections">
-      <a href="#order">The order</a><a href="#audit">Daily audit</a><a href="#brief">Your brief</a><a href="#cases">Cases</a><a href="#plan">First 90 days</a><a href="#faq">FAQ</a>
+      <a href="#order">The order</a><a href="#audit">Daily audit</a><a href="#brief">Your brief</a><a href="#cases">Cases</a><a href="#plan">First 90 days</a><a href="#ai">AI planner</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -449,10 +449,118 @@ details[open] summary::after{content:"−"}
   </div>
 </section>
 
+<section id="ai" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">🤖 AI on shift</p>
+      <h2>A planner for the fifteen-minute promise</h2>
+    </div>
+    <div class="ai">
+      <p>I use AI tools (Claude, ChatGPT) for reports, analysis and training content. I also build small working tools with them: I decide what each screen has to answer and check every number, and the AI writes the code. I had the planner below built for this application.</p>
+      <ul>
+        <li>📊 Turn the last shift's data into a one-page brief before the next shift starts.</li>
+        <li>⏱️ Plan associates hour by hour against the order forecast (try it below).</li>
+        <li>🎓 Draft process guides and quick quizzes for new associates, then check every line.</li>
+        <li>🔎 Group missed-promise orders by cause, so the next lean project starts from the biggest loss.</li>
+      </ul>
+    </div>
+    <div style="--primary:#C45500;--soft:#FFFFFF;--muted:#565959;--bf:var(--f-body);--hf:var(--f-head)">
+<!-- Working demo for the portfolio AI section (20 Dec 2026, Urvish: AI tools on the Amazon Now page after FAB).
+     A 15-minute promise planner for a micro-fulfilment shift: orders and associates per hour in, minutes per order out,
+     with the hours that break the promise and the associates that would fix them. Sample numbers, built with AI at his direction.
+     Needs --primary --soft --bg --ink --muted --line --bf --hf (set by the page or a wrapper). -->
+<div class="pp" id="promise-planner">
+<style>
+.pp{margin-top:32px;border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--soft)}
+.pp h3{font-size:22px;margin-bottom:6px;font-family:var(--hf)}
+.pp .pp-note{color:var(--muted);font-size:14px;margin-bottom:18px}
+.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.pp label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.pp input{font:600 15px/1.2 var(--bf);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+.pp input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 25%,transparent)}
+.pp-hours{display:grid;grid-template-columns:110px repeat(8,1fr);gap:6px;align-items:center;font-size:13px;margin-bottom:6px}
+.pp-hours span{color:var(--muted);font-weight:700}
+.pp-hours input{text-align:center;padding:7px 2px}
+.pp-chart{position:relative;display:grid;grid-template-columns:110px repeat(8,1fr);gap:6px;align-items:end;height:190px;margin:18px 0 4px}
+.pp-col{display:flex;flex-direction:column-reverse;height:100%;gap:2px}
+.pp-seg{border-radius:3px;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.pp-seg.k{background:var(--primary)}
+.pp-seg.w{background:color-mix(in srgb,var(--primary) 45%,var(--bg))}
+.pp-seg.r{background:var(--ink);opacity:.55}
+.pp-line{position:absolute;left:116px;right:0;border-top:2px dashed var(--ink);pointer-events:none}
+.pp-line span{position:absolute;right:0;top:-20px;font-size:12px;font-weight:700;background:var(--soft);padding:0 4px}
+.pp-axis{display:grid;grid-template-columns:110px repeat(8,1fr);gap:6px;font-size:12px;color:var(--muted);text-align:center}
+.pp-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:12px 0 16px}
+.pp-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pp-out{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pp-kpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .2s,border-color .2s}
+.pp-kpi:hover{transform:translateY(-2px);border-color:var(--primary)}
+.pp-kpi b{display:block;font:800 22px/1.15 var(--hf)}
+.pp-kpi span{font-size:13px;color:var(--muted)}
+.pp-fix{margin-top:14px;font-size:15px;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--primary);border-radius:12px;padding:14px 16px}
+@media (max-width:860px){.pp-grid{grid-template-columns:1fr 1fr}.pp-out{grid-template-columns:1fr}.pp-hours,.pp-chart,.pp-axis{grid-template-columns:64px repeat(8,1fr);gap:3px}.pp-line{left:67px}.pp-hours input{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.pp-seg,.pp-kpi{transition:none}}
+</style>
+<h3>⏱️ Fifteen-minute promise planner (try it)</h3>
+<p class="pp-note">🧪 Sample numbers, not Amazon data. Enter orders and associates for each hour of an evening shift; the bars show where each order's minutes go, and the dashed line is the promise.</p>
+<div class="pp-grid">
+  <label>📦 Items per order<input type="number" id="pp-upo" value="6" min="1" step="0.5"></label>
+  <label>🧺 Items picked and packed per associate-hour<input type="number" id="pp-rate" value="150" min="10"></label>
+  <label>🛵 Rider minutes to the door<input type="number" id="pp-ride" value="8" min="0" step="0.5"></label>
+  <label>🎯 Promise (minutes)<input type="number" id="pp-promise" value="15" min="5"></label>
+</div>
+<div class="pp-hours" id="pp-orders"><span>🛒 Orders</span><input type="number" min="0" value="60"><input type="number" min="0" value="75"><input type="number" min="0" value="90"><input type="number" min="0" value="110"><input type="number" min="0" value="140"><input type="number" min="0" value="160"><input type="number" min="0" value="120"><input type="number" min="0" value="70"></div>
+<div class="pp-hours" id="pp-staff"><span>👷 Associates</span><input type="number" min="1" value="4"><input type="number" min="1" value="4"><input type="number" min="1" value="5"><input type="number" min="1" value="5"><input type="number" min="1" value="6"><input type="number" min="1" value="6"><input type="number" min="1" value="5"><input type="number" min="1" value="4"></div>
+<div class="pp-chart" aria-label="Minutes per order by hour"><span></span></div>
+<div class="pp-axis" aria-hidden="true"><span></span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+<div class="pp-legend"><span><i style="background:var(--primary)"></i>Pick and pack</span><span><i style="background:color-mix(in srgb,var(--primary) 45%,var(--bg))"></i>Waiting for a free associate</span><span><i style="background:var(--ink);opacity:.55"></i>Ride</span></div>
+<div class="pp-out">
+  <div class="pp-kpi"><b id="pp-risk">0</b><span>⚠️ Hours that break the promise</span></div>
+  <div class="pp-kpi"><b id="pp-worst">0</b><span>🐢 Slowest hour, minutes per order</span></div>
+  <div class="pp-kpi"><b id="pp-hrs">0</b><span>👷 Associate-hours planned</span></div>
+</div>
+<div class="pp-fix" id="pp-fix"></div>
+<p class="pp-note" style="margin-top:12px">⚙️ Waiting time uses a standard queueing estimate for several associates sharing one order queue; above 98% busy, the queue is treated as a growing backlog.</p>
+<script>
+(function(){
+  var root=document.getElementById('promise-planner'); if(!root) return;
+  var chart=root.querySelector('.pp-chart');
+  function n(id,min){return Math.max(min||0,parseFloat(document.getElementById(id).value)||0)}
+  function vals(id){return [].slice.call(document.querySelectorAll('#'+id+' input')).map(function(i){return Math.max(0,parseFloat(i.value)||0)})}
+  function minutes(orders,c,upo,rate,ride){
+    var pick=upo/rate*60, rho=orders*upo/(c*rate);
+    if(rho>=0.98) return {pick:pick,wait:30,ride:ride,total:pick+30+ride,rho:rho};
+    var wait=pick*Math.pow(rho,Math.sqrt(2*(c+1))-1)/(c*(1-rho));
+    return {pick:pick,wait:wait,ride:ride,total:pick+wait+ride,rho:rho};
+  }
+  function run(){
+    var upo=n('pp-upo',1),rate=n('pp-rate',10),ride=n('pp-ride'),promise=n('pp-promise',5);
+    var O=vals('pp-orders'),C=vals('pp-staff').map(function(c){return Math.max(1,Math.round(c))});
+    var R=O.map(function(o,i){return minutes(o,C[i],upo,rate,ride)});
+    var top=Math.max(promise*1.4,Math.max.apply(null,R.map(function(r){return r.total})));
+    var html='<span></span>'+R.map(function(r){function s(v,c){return '<div class="pp-seg '+c+'" style="height:'+(Math.min(v,top)/top*100)+'%"></div>'}
+      return '<div class="pp-col" title="'+r.total.toFixed(1)+' min">'+s(r.pick,'k')+s(r.wait,'w')+s(r.ride,'r')+'</div>'}).join('');
+    html+='<div class="pp-line" style="bottom:'+(promise/top*100)+'%"><span>🎯 '+promise+' min</span></div>';
+    chart.innerHTML=html;
+    var risky=[],add=0;
+    R.forEach(function(r,i){if(r.total>promise){var c=C[i];while(c<40&&minutes(O[i],c,upo,rate,ride).total>promise)c++;risky.push((16+i)+':00 (+'+(c-C[i])+')');add+=c-C[i];}});
+    document.getElementById('pp-risk').textContent=risky.length;
+    document.getElementById('pp-worst').textContent=Math.max.apply(null,R.map(function(r){return r.total})).toFixed(1);
+    document.getElementById('pp-hrs').textContent=C.reduce(function(a,b){return a+b},0);
+    document.getElementById('pp-fix').innerHTML=risky.length?'🛠️ <b>Fix:</b> add associates at '+risky.join(', ')+'. That is '+add+' extra associate-hours, placed only where the queue builds.':'✅ <b>Every hour keeps the promise.</b> Check whether any hour has spare associates who could move to stow or replenishment.';
+  }
+  root.addEventListener('input',run); run();
+})();
+</script>
+</div>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">🤖 Built with AI</p>
+      <p class="eyebrow">🏠 Also built with AI</p>
       <h2>FIREWATCH OS</h2>
     </div>
     <div class="ai">
@@ -495,7 +603,7 @@ details[open] summary::after{content:"−"}
       </details>
       <details>
         <summary>🛂 UAE work permit</summary>
-        <div class="ans"><p>I would join on a UAE employment visa sponsored by the employer.</p></div>
+        <div class="ans"><p>Yes. As an Indian national I can be hired directly by a UAE employer, and I will complete the degree attestation the work permit needs.</p></div>
       </details>
       <details>
         <summary>✈️ Relocation and start date</summary>
